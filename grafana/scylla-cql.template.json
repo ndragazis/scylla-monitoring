@@ -842,6 +842,23 @@
                             }
                         ],
                         "title": "Non-Token Aware Queries"
+                    },
+                    {
+                        "class": "ops_panel",
+                        "span": 3,
+                        "pointradius": 1,
+                        "targets": [
+                            {
+                                "expr": "sum(rate(scylla_storage_proxy_replica_cross_shard_ops{instance=~\"[[node]]\",cluster=\"$cluster\", dc=~\"$dc\", shard=~\"[[shard]]\"}[$__rate_interval])) by ([[by]],scheduling_group_name)",
+                                "format": "time_series",
+                                "hide": false,
+                                "intervalFactor": 2,
+                                "legendFormat": "{{scheduling_group_name}} {{dc}} {{instance}} {{shard}}",
+                                "refId": "A"
+                            }
+                        ],
+                        "title": "Replica Cross-Shard Ops",
+                        "description": "Rate of operations that required cross-shard coordination on replica nodes, one series per scheduling group"
                     }
                     ],
                 "title": "New row"
